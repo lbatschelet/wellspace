@@ -1,5 +1,28 @@
 # Deployment (wellspace monorepo)
 
+## Grundregel: Deploys nur von Hand
+
+Auf den Live-Seiten laufen Studien. Ein Push oder Merge auf `main` verändert deshalb
+**keine** Seite. Ein Deploy startet nur so:
+
+1. Actions → Workflow der Seite → **Run workflow** (Branch `main` ausgewählt lassen).
+2. Bei `ref` angeben, **welcher Stand** ausgeliefert wird (Tag, Branch oder Commit).
+3. Bei `confirm` die Domain eintippen.
+
+Zuerst laufen die Tests dieses Stands. Nur wenn sie bestehen, wird genau dieser Commit
+ausgeliefert. Die gemeinsamen Schritte stehen in
+[deploy-infomaniak.yml](.github/workflows/deploy-infomaniak.yml).
+
+### Fehler in einer laufenden Studie beheben
+
+`main` entwickelt sich weiter und soll nicht mitten in einer Studie live gehen. Darum:
+
+1. Beim ersten Fix einen Branch vom Stand der Studie anlegen. Dieser Stand ist `8ea5487`
+   (24.11.2026), sofern seither nicht deployt wurde:
+   `git switch -c live/wohlopti 8ea5487`
+2. Nur den Fix committen, pushen und mit `ref: live/wohlopti` deployen.
+3. Denselben Fix per Pull Request auch in `main` übernehmen.
+
 ## wohlopti.ch → Infomaniak
 
 | | |
@@ -7,7 +30,7 @@
 | Domain | [wohlopti.ch](https://wohlopti.ch) |
 | GitHub-Repo | `lbatschelet/wellspace` |
 | Workflow | [.github/workflows/deploy-wohlopti-infomaniak.yml](.github/workflows/deploy-wohlopti-infomaniak.yml) |
-| Trigger | Push auf `main` (nur relevante Pfade) oder **workflow_dispatch** |
+| Trigger | nur von Hand (**workflow_dispatch**) |
 | Ziel auf dem Server | `sites/wohlopti.ch/` (relativ zum SSH-Login, ≈ `~/sites/wohlopti.ch/`) |
 
 ### Hosting (Infomaniak)
@@ -43,7 +66,7 @@ Erforderlich im Repo:
 - **`SSH_PASSWORD`** *oder* **`SSH_PRIVATE_KEY`** (empfohlen für CI)
 - optional `SSH_PORT`
 
-Der Zielpfad für wohlopti ist im Workflow als `SSH_TARGET_PATH` hinterlegt (`/home/uid373276/sites/wohlopti.ch/`). `SSH_TARGET_PATH` im Secret ist nur für andere/generic Workflows relevant.
+Der Zielpfad ergibt sich im Workflow aus der Domain (`sites/<domain>/`, relativ zum SSH-Login).
 
 #### SSH-Key (empfohlen)
 
@@ -78,7 +101,7 @@ Hostinger-Auto-Publish ist abgeschaltet (`publish-hostinger-auto.yml` → `if: f
 |---|---|
 | Domain | feelvonroll.ch |
 | Brand-Build | `BRAND=feelvonroll` `APP=all` |
-| Trigger | Push auf `main` (Pfade `brands/feelvonroll/**`, `apps/**`, …) oder **workflow_dispatch** |
+| Trigger | nur von Hand (**workflow_dispatch**) |
 | Ziel auf dem Server | `sites/feelvonroll.ch/` (relativ zum SSH-Login) |
 | DB | Infomaniak MySQL `u58gso_feelvonroll` (gemeinsam mit Staging nach Cutover) |
 | GitHub Secrets | dieselben wie wohlopti (`SSH_HOST`, `SSH_USERNAME`, `SSH_PASSWORD` oder `SSH_PRIVATE_KEY`) |
@@ -95,7 +118,7 @@ Erster / manueller Deploy: Actions → **Deploy feelvonroll to Infomaniak** → 
 |---|---|
 | Domain | test.feelvonroll.ch |
 | Brand-Build | `BRAND=feelvonroll` `APP=all` (Von-Roll-Campus, Multi-Floor) |
-| Trigger | Push auf `main` (Pfade `brands/feelvonroll/**`, `apps/**`, …) oder **workflow_dispatch** |
+| Trigger | nur von Hand (**workflow_dispatch**) |
 | Ziel auf dem Server | `sites/test.feelvonroll.ch/` (relativ zum SSH-Login) |
 | GitHub Secrets | dieselben wie wohlopti |
 
@@ -105,14 +128,14 @@ Site-Ordner relativ zum SSH-Login: `sites/wohlopti.ch/`, `sites/feelvonroll.ch/`
 
 Im Manager steht oft der absolute Pfad `/home/uid373276/sites/…`; per SSH/rsync nutzt ihr den relativen Teil unter eurem Home.
 
-### GitHub Actions bei Push
+### GitHub Actions
 
 | Workflow | Zweck |
 |----------|--------|
-| **CI** | Tests + Build-Matrix (feelvonroll + wohlopti) — bei jedem Push auf `main` |
+| **CI** | Lint + Tests + Build-Matrix (feelvonroll + wohlopti) — bei jedem Push auf `main` |
 | **Deploy wohlopti to Infomaniak** | Produktion wohlopti.ch |
 | **Deploy feelvonroll to Infomaniak** | Produktion feelvonroll.ch |
-| **Deploy feelvonroll test to Infomaniak** | Staging test.feelvonroll.ch |
+| **Deploy feelvonroll test to Infomaniak** | Staging test.feelvonroll.ch (nutzt laut obiger Tabelle dieselbe DB wie die Produktion) |
 
 Nach erfolgreichen Deploy: `index.html`, `admin/`, `api/`, `models/`, …
 
