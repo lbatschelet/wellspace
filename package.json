@@ -12,12 +12,16 @@
     "build": "node infra/deploy/build.mjs",
     "dev:viewer": "pnpm --filter viewer dev",
     "dev:admin": "pnpm --filter admin dev",
+    "lint": "eslint .",
     "test": "pnpm -r test"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@gltf-transform/core": "^4.2.1",
     "@gltf-transform/extensions": "^4.2.1",
     "@gltf-transform/functions": "^4.2.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "meshoptimizer": "^0.24.0"
   },
   "pnpm": {

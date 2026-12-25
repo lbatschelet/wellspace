@@ -103,7 +103,13 @@ For API only:
 cd services/api && composer test
 ```
 
+## Contributing
+
+Rules for code and study data are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Deployment
+
+Deploys are started by hand; merging to `main` does not change a live site.
 
 - **wohlopti.ch** → Infomaniak ([`DEPLOY.md`](DEPLOY.md), `deploy-wohlopti-infomaniak.yml`).
 - **feelvonroll.ch** (Prod) → Infomaniak (`deploy-feelvonroll-infomaniak.yml`).
