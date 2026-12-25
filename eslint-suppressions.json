@@ -1,0 +1,265 @@
+{
+  "apps/admin/src/api/baseClient.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/app/app.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/app/shell.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/auth/session.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "apps/admin/src/controllers/auth/tokenRefresh.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/contentController.js": {
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/languagesController.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/lv95CalibrationController.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/pins/renderer.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "apps/admin/src/controllers/pinsController.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/questionnaireActions.js": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/questionnaireController.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "apps/admin/src/controllers/questionnaireRender.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "apps/admin/src/controllers/questionnairesController.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/stationsController.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/users/actions.js": {
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/users/modal.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/users/renderer.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/controllers/users/resetDropdown.js": {
+    "prefer-const": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/ui/pinsView.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/ui/questionnaireView.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/ui/stationsView.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/ui/userModal.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/admin/src/utils/resetLink.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/issue/src/debugCollector.js": {
+    "complexity": {
+      "count": 1
+    }
+  },
+  "apps/issue/src/issueFormRenderer.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/viewer/src/api.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/viewer/src/building/gltfBuilding.js": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "apps/viewer/src/main.js": {
+    "complexity": {
+      "count": 2
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 2
+    }
+  },
+  "apps/viewer/src/pins.js": {
+    "complexity": {
+      "count": 5
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    },
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/viewer/src/pins/pinColorMode.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/viewer/src/pins/pinForm.js": {
+    "complexity": {
+      "count": 3
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "apps/viewer/src/pins/pinFormWizard.test.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  },
+  "apps/viewer/src/pins/pinLongPress.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/viewer/src/pins/pinRaycaster.js": {
+    "complexity": {
+      "count": 1
+    },
+    "max-lines": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    },
+    "no-empty": {
+      "count": 1
+    },
+    "no-unused-vars": {
+      "count": 3
+    }
+  },
+  "apps/viewer/src/ui/aboutOverlay.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "apps/viewer/src/ui/languageSwitcher.js": {
+    "no-unused-vars": {
+      "count": 1
+    }
+  }
+}
