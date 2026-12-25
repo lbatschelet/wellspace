@@ -105,7 +105,7 @@ cd services/api && composer test
 
 ## Contributing
 
-Rules for code and study data are in [`CONTRIBUTING.md`](CONTRIBUTING.md). The planned structure is in [`docs/architecture.md`](docs/architecture.md).
+Rules for code and study data are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Deployment
 

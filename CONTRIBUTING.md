@@ -4,8 +4,7 @@ Studies run on this code, and their answers cannot be collected a second time.
 So the order of priorities is: **do not lose or distort answers, then keep the code
 easy to change, then add features.**
 
-Where the code is heading is described in [docs/architecture.md](docs/architecture.md).
-How it reaches the live sites is described in [DEPLOY.md](DEPLOY.md).
+How the code reaches the live sites is described in [DEPLOY.md](DEPLOY.md).
 
 ## How a change gets in
 
